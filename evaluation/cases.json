@@ -1,0 +1,14 @@
+[
+  {"id":"hours","split":"development","question":"What time does the studio open to visitors on Wednesdays?","source":"moonfern-operations.md","accepted":["10:20 a.m."],"evidence":"10:20 a.m. on Wednesdays"},
+  {"id":"bike-repair","split":"development","question":"How much can one person get back after fixing their bike?","source":"moonfern-expenses.txt","accepted":["730","730 fern credits"],"evidence":"bicycle repair is 730"},
+  {"id":"briefing","split":"development","question":"Where is the trainee safety briefing?","source":"moonfern-onboarding.md","accepted":["Room Wren"],"evidence":"in Room Wren"},
+  {"id":"astronomy","split":"development","question":"How far away is the Andromeda galaxy from Earth?","accepted":[]},
+  {"id":"volcano","split":"development","question":"Which volcano erupted in Iceland in 1783?","accepted":[]},
+  {"id":"projector","split":"held-out","question":"Where do we keep the projector for orientation?","source":"moonfern-demo.pdf","page":1,"accepted":["Cabinet Quartz-8"],"evidence":"stored in Cabinet Quartz-8"},
+  {"id":"drill","split":"held-out","question":"Where should everyone gather when an emergency practice drill happens?","source":"moonfern-demo.pdf","page":2,"accepted":["turquoise bench outside the east gate"],"evidence":"turquoise bench outside the east gate"},
+  {"id":"check-in","split":"held-out","question":"What is the actual visitor check-in word?","source":"moonfern-onboarding.md","accepted":["MAPLE-62"],"evidence":"real fictional visitor check-in word is MAPLE-62"},
+  {"id":"scope-expenses","split":"held-out","question":"How quickly must I hand in a receipt?","scope":["moonfern-expenses.txt"],"source":"moonfern-expenses.txt","accepted":["within 12 calendar days"],"evidence":"within 12 calendar days"},
+  {"id":"badge","split":"held-out","question":"Which badge do I need to borrow a soldering kit?","source":"moonfern-operations.md","accepted":["blue cedar badge"],"evidence":"requires a blue cedar badge"},
+  {"id":"scoped-miss","split":"held-out","question":"What is the per-person bike repair reimbursement ceiling?","scope":["moonfern-operations.md"],"accepted":[]},
+  {"id":"related-miss","split":"held-out","question":"What is the reimbursement ceiling for a taxi ride to the studio?","accepted":[]}
+]

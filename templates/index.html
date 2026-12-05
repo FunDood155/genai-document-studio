@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#101519">
+  <title>GenAI Document Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='studio.css') }}">
+  <script src="{{ url_for('static', filename='studio.js') }}" defer></script>
+</head>
+<body>
+  <div class="studio">
+    <aside class="library" id="library" aria-label="Document library">
+      <div class="brand"><span aria-hidden="true">✦</span><strong>GenAI Document Studio</strong></div>
+      <form id="upload">
+        <label for="file">Add a document</label>
+        <input id="file" name="document" type="file" accept=".pdf,.txt,.md,.markdown" required>
+        <button id="index" type="submit">Index document</button>
+      </form>
+      <p class="hint" id="upload-help">PDF, TXT or Markdown · up to 5 MiB. MiniLM downloads on first use.</p>
+      <p id="library-status" class="notice" role="status" hidden></p>
+      <div class="library-heading"><h2>Library</h2><span id="counts"></span></div>
+      <div id="documents" role="group" aria-label="Indexed documents"></div>
+    </aside>
+
+    <main class="workspace">
+      <header class="workspace-header">
+        <div><h1>Ask your documents</h1><p id="model" class="hint">Loading model settings…</p></div>
+        <nav class="jumps" aria-label="Studio panels"><a class="jump" href="#library">Library</a><a class="jump" href="#retrieval">Sources</a></nav>
+      </header>
+      <section id="answers" aria-label="Answers" tabindex="0">
+        <div id="welcome">
+          <span class="welcome-mark" aria-hidden="true">◇</span>
+          <h2>Read, retrieve, compare</h2>
+          <p>Index a document and search for relevant passages. Ask Gemini with those passages, or send the same question without document context.</p>
+        </div>
+        <div id="comparison" aria-live="polite"></div>
+      </section>
+      <div class="compose-area">
+        <p id="generation-state" class="notice" role="status" hidden></p>
+        <p id="request-state" class="notice" role="status" hidden></p>
+        <form id="question-form">
+          <label for="question">Question</label>
+          <textarea id="question" rows="2" maxlength="2000" placeholder="What should I look for?" required></textarea>
+          <div class="actions">
+            <label for="mode">Answer mode</label>
+            <select id="mode"><option value="rag">RAG</option><option value="normal">Normal LLM</option></select>
+            <button id="search" type="button">Search locally</button>
+            <button id="ask" class="primary" type="submit" disabled>Ask Gemini</button>
+          </div>
+        </form>
+        <p class="privacy">Documents and embeddings stay local. Asking Gemini sends your question and, in RAG mode, the retrieved passages to Google. Local deletion does not erase provider records.</p>
+      </div>
+    </main>
+
+    <aside class="inspector" id="retrieval" aria-label="Retrieval inspector" tabindex="-1">
+      <h2>Retrieval inspector</h2>
+      <div class="retrieval-controls">
+        <div><label for="scope">Search scope</label><select id="scope"><option value="all">Entire library</option><option value="selected">Selected documents</option></select></div>
+        <div><label for="top-k">Top-K</label><select id="top-k">
+          <option>1</option><option>2</option><option>3</option><option selected>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+        </select></div>
+      </div>
+      <p class="hint" id="scope-help">Select documents in the library to narrow the search.</p>
+      <h3 id="passage-heading">Retrieved passages</h3>
+      <p id="passage-status" class="hint" role="status">Search locally or ask a RAG question to inspect its sources.</p>
+      <div id="passages"></div>
+    </aside>
+  </div>
+</body>
+</html>
